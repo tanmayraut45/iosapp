@@ -295,23 +295,14 @@ export default function HomeScreen() {
 
       {/* FLOATING AI BUTTON */}
       <TouchableOpacity
-        style={[styles.aiButtonContainer, { bottom: 90 + insets.bottom }]}
-        activeOpacity={0.8}
+        style={[styles.aiButtonContainer, { bottom: 60 + insets.bottom }]}
+        activeOpacity={0.9}
       >
-        <LinearGradient
-          colors={["#A855F7", "#FF453A", "#FF9F0A"]} // Purple -> Red -> Orange
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={styles.aiButtonGradient}
-        >
-          <Ionicons
-            name="flask"
-            size={20}
-            color="#FFF"
-            style={{ marginRight: 8 }}
-          />
-          <Text style={styles.aiButtonText}>Ask Ballogy AI</Text>
-        </LinearGradient>
+        <Image
+          source={require("../../assets/images/ask_ballogy_button.png")}
+          style={styles.aiButtonImage}
+          contentFit="contain"
+        />
       </TouchableOpacity>
 
       {/* CUSTOM BOTTOM NAVIGATION */}
@@ -344,7 +335,7 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   dateText: {
-    fontFamily: "Aeonik-Regular",
+    fontFamily: "Aeonik-RegularItalic",
     fontSize: 15,
     color: "#8E8E93",
   },
@@ -383,9 +374,11 @@ const styles = StyleSheet.create({
 
   // ACTIVITY CARD STYLES
   activityCard: {
-    backgroundColor: "#1C1C1E",
-    borderRadius: 30,
-    padding: 20,
+    backgroundColor: "#0F0F0F",
+    borderRadius: 25,
+    padding: 10,
+    height: 160,
+    width: -40,
     flexDirection: "row",
     alignItems: "center",
     borderWidth: 1,
@@ -393,9 +386,10 @@ const styles = StyleSheet.create({
     marginBottom: 30,
   },
   ringContainer: {
-    width: 139,
-    height: 139,
-    marginRight: 20,
+    width: 200, // Increased from 139
+    height: 200, // Increased from 139
+    marginRight: -20,
+    marginLeft: -20,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -431,26 +425,31 @@ const styles = StyleSheet.create({
   viewMoreButton: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#2C2C2E",
-    paddingVertical: 8,
+    backgroundColor: "#151515", // Darker to match Figma
+    paddingVertical: 10, // Slightly taller
     paddingHorizontal: 16,
-    borderRadius: 20,
+    borderRadius: 14, // Slightly less rounded to match "squircle" look often seen
     flex: 1,
     justifyContent: "center",
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.1)", // Subtle border for definition
   },
   viewMoreText: {
     fontFamily: "Aeonik-Medium",
-    fontSize: 13,
+    fontSize: 14,
     color: "#FFFFFF",
-    marginRight: 4,
+    marginRight: 5,
+    fontWeight: "bold",
   },
   moreOptionsButton: {
     width: 36,
     height: 36,
-    borderRadius: 18,
-    backgroundColor: "#2C2C2E",
+    borderRadius: 13,
+    backgroundColor: "#151515",
     alignItems: "center",
     justifyContent: "center",
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.1)",
   },
 
   // SUGGESTED SECTION STYLES
@@ -636,27 +635,15 @@ const styles = StyleSheet.create({
   // FLOATING AI BUTTON
   aiButtonContainer: {
     position: "absolute",
-    right: 20,
-    borderRadius: 30,
-    shadowColor: "#A855F7",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.5,
-    shadowRadius: 12,
-    elevation: 8,
+    right: 30,
+    width: 177,
+    height: 110,
+    borderRadius: 42,
+    overflow: "visible",
   },
-  aiButtonGradient: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingVertical: 12,
-    paddingHorizontal: 20,
-    borderRadius: 30,
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.3)",
-  },
-  aiButtonText: {
-    fontFamily: "Aeonik-Bold",
-    fontSize: 16,
-    color: "#FFFFFF",
+  aiButtonImage: {
+    width: "120%",
+    height: "120%",
   },
 
   // CUSTOM BOTTOM NAVIGATION

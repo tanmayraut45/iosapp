@@ -1,8 +1,8 @@
 import { BlurView, BlurViewProps } from "expo-blur";
-import { Platform, StyleSheet, ViewStyle } from "react-native";
+import { Platform, StyleProp, StyleSheet, ViewStyle } from "react-native";
 
 interface GlassViewProps extends BlurViewProps {
-  style?: ViewStyle;
+  style?: StyleProp<ViewStyle>;
   children?: React.ReactNode;
 }
 

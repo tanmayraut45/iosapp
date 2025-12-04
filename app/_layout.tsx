@@ -20,6 +20,7 @@ export default function RootLayout() {
   const colorScheme = useColorScheme();
   const [loaded] = useFonts({
     "Aeonik-Regular": require("../assets/fonts/Aeonik-/Aeonik-Regular.otf"),
+    "Aeonik-RegularItalic": require("../assets/fonts/Aeonik-/Aeonik-RegularItalic.otf"),
     "Aeonik-Bold": require("../assets/fonts/Aeonik-/Aeonik-Bold.otf"),
     "Aeonik-Medium": require("../assets/fonts/Aeonik-/Aeonik-Medium.otf"),
     "Aeonik-Light": require("../assets/fonts/Aeonik-/Aeonik-Light.otf"),
