@@ -71,6 +71,35 @@ export default function CustomTabBar() {
               style={styles.navItem}
               onPress={() => handlePress(tab.name)}
             >
+              {/* Gradient/Glow Effect for Active Tab - Dome Shape */}
+              {active && (
+                <>
+                  {/* Main dome glow */}
+                  <LinearGradient
+                    colors={[
+                      "rgba(254, 145, 49, 0.12)",
+                      "rgba(254, 145, 49, 0.06)",
+                      "rgba(254, 145, 49, 0.02)",
+                      "transparent",
+                    ]}
+                    style={styles.glowEffect}
+                    start={{ x: 0.5, y: 0 }}
+                    end={{ x: 0.5, y: 1 }}
+                  />
+                  {/* Secondary blur layer for seamless blending */}
+                  <LinearGradient
+                    colors={[
+                      "rgba(254, 145, 49, 0.08)",
+                      "rgba(254, 145, 49, 0.03)",
+                      "transparent",
+                    ]}
+                    style={styles.glowEffectOuter}
+                    start={{ x: 0.5, y: 0 }}
+                    end={{ x: 0.5, y: 1 }}
+                  />
+                </>
+              )}
+
               {tab.name === "profile" ? (
                 // Special case for profile if we want to keep the placeholder style or use icon
                 // For now using icon as per other tabs for consistency, or we can use the placeholder circle from original design
@@ -132,5 +161,31 @@ const styles = StyleSheet.create({
     height: 24,
     borderRadius: 12,
     backgroundColor: "#8E8E93",
+  },
+  glowEffect: {
+    position: "absolute",
+    top: -35,
+    width: 110,
+    height: 70,
+    alignSelf: "center",
+    borderBottomLeftRadius: 55,
+    borderBottomRightRadius: 55,
+    shadowColor: "#FE9131",
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.5,
+    shadowRadius: 40,
+  },
+  glowEffectOuter: {
+    position: "absolute",
+    top: -40,
+    width: 130,
+    height: 80,
+    alignSelf: "center",
+    borderBottomLeftRadius: 65,
+    borderBottomRightRadius: 65,
+    shadowColor: "#FE9131",
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.3,
+    shadowRadius: 50,
   },
 });
